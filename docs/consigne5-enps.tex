@@ -71,8 +71,8 @@
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item Les gains des \textbf{journaux} de votre modèle sont cohérents.
 \item Ceux de \textbf{Nixon} contiennent \textbf{deux incohérences entre sous-jeux} : une même situation reçoit des valeurs différentes selon la branche de l'arbre.
-\item Conséquence : avec $P=50\,\%$ et $Q=60\,\%$, Nixon est exactement indifférent à deux nœuds. Il y a \textbf{4 ENPS}, dont un seul mène à 1971 : l'issue n'est pas « rationalisée ».
-\item Avec une correction minimale (une seule règle de gain pour Nixon), l'ENPS est \textbf{unique} et donne \textbf{1971} : le Times publie, Nixon le poursuit, le Post publie, Nixon le poursuit aussi. Gains espérés : $(1{,}5\ ;\ 1\ ;\ -3{,}4)$.
+\item Conséquence : avec $P=46\,\%$ et $Q=57\,\%$, votre modèle mène bien à 1971, mais \textbf{de justesse} (Nixon ne gagne que $0{,}09$ et $0{,}17$ à poursuivre). Avec $P=50\,\%$ et $Q=60\,\%$, il serait exactement indifférent à deux nœuds et il y aurait \textbf{4 ENPS} : l'issue n'est pas « rationalisée » de façon fiable.
+\item Avec une correction minimale (une seule règle de gain pour Nixon), l'ENPS est \textbf{unique} et donne \textbf{1971} : le Times publie, Nixon le poursuit, le Post publie, Nixon le poursuit aussi. Gains espérés : $(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)$.
 \end{enumerate}
 \end{resultat}
 
@@ -226,7 +226,7 @@ $X$ & journal qui ne publie pas & $0$ & $C_N$ & coût d'un procès pour Nixon & 
 Les verdicts sont indépendants : le Times gagne avec $P$ (juge local). Le Post gagne avec $P$ s'il est seul, avec $Q$ (Cour suprême) si les deux journaux sont poursuivis.
 
 \begin{landscape}
-\begin{center}{\large\bfseries Votre arbre, avec vos équations}\\[2pt]{\small Gains dans l'ordre \textcolor{nyt}{\textbf{Times}}, \textcolor{wp}{\textbf{Post}}, \textcolor{gov}{\textbf{Nixon}}. $P$ = juge local, $Q$ = Cour suprême ; valeurs pour $P=50\,\%$, $Q=60\,\%$. \textcolor{gov}{\ding{55}} : incohérence entre sous-jeux (détails en section 4.2). Fond jaune : feuilles concernées.}\end{center}\vspace{-4pt}
+\begin{center}{\large\bfseries Votre arbre, avec vos équations}\\[2pt]{\small Gains dans l'ordre \textcolor{nyt}{\textbf{Times}}, \textcolor{wp}{\textbf{Post}}, \textcolor{gov}{\textbf{Nixon}}. $P$ = juge local, $Q$ = Cour suprême ; valeurs pour $P=46\,\%$, $Q=57\,\%$. \textcolor{gov}{\ding{55}} : incohérence entre sous-jeux (détails en section 4.2). Fond jaune : feuilles concernées.}\end{center}\vspace{-4pt}
 \noindent\resizebox{\linewidth}{!}{\input{figures/q5-arbre-groupe}}
 \end{landscape}
 
@@ -274,7 +274,7 @@ Coût d'un procès & $-1$ par procès partout ($-2$ pour deux). & \textcolor{wp}
 \end{erreur}
 
 \subsection{Ce que donne votre modèle tel quel}
-Avec $P=50\,\%$ et $Q=60\,\%$, les feuilles valent :
+Avec $P=46\,\%$ et $Q=57\,\%$, les feuilles valent :
 \begin{center}
 \small
 \begin{tabular}{@{}llccc@{}}
@@ -282,21 +282,21 @@ Avec $P=50\,\%$ et $Q=60\,\%$, les feuilles valent :
 Feuille & Histoire & \T{Times} & \W{Post} & \N{Nixon} \\
 \midrule
 1 & le Times publie, pas de procès & $10$ & $0$ & $-5$ \\
-2 & Times poursuivi, Post muet & $1{,}5$ & $0$ & $-3{,}5$ \\
-3 & les deux poursuivis (1971) & $1{,}5$ & $1$ & $-5$ \\
-4 & Times poursuivi, Post libre & $1{,}5$ & $10$ & $-5$ \\
+2 & Times poursuivi, Post muet & $0{,}9$ & $0$ & $-3{,}3$ \\
+3 & les deux poursuivis (1971) & $0{,}9$ & $0{,}55$ & $-4{,}83$ \\
+4 & Times poursuivi, Post libre & $0{,}9$ & $10$ & $-4{,}92$ \\
 5 & personne ne publie & $0$ & $0$ & $10$ \\
-6 & Post seul, poursuivi & $0$ & $-0{,}5$ & $-2{,}5$ \\
+6 & Post seul, poursuivi & $0$ & $-1{,}1$ & $-2{,}38$ \\
 7 & Post seul, pas de procès & $0$ & $10$ & $-3$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item En $x_3$, Nixon compare la feuille 3 ($-5$) et la feuille 4 ($-5$) : \textbf{égalité}.
-\item En $x_1$, il compare la suite ($-5$, que ce soit la feuille 3 ou la feuille 4) et la feuille 1 ($-5$) : \textbf{égalité}.
+\item En $x_3$, Nixon compare la feuille 3 ($-4{,}83$) et la feuille 4 ($-4{,}92$) : il poursuit, mais à \textbf{$0{,}09$ près}.
+\item En $x_1$, il compare la suite ($-4{,}83$) et la feuille 1 ($-5$) : il poursuit, à \textbf{$0{,}17$ près}.
 \end{itemize}
 \begin{erreur}
-Avec ces égalités, le jeu a \textbf{4 ENPS} (et 16 équilibres de Nash). Deux mènent à la feuille 1 (aucun procès), un à la feuille 4, un seul à la feuille 3 (1971). Avec la convention « à égalité, Nixon ne poursuit pas », on obtient la feuille 1 : \textbf{le modèle tel quel ne rationalise pas 1971}. Il le fait seulement pour une zone étroite de probabilités, par exemple $Q=55\,\%$ (voir la section 7).
+Avec ces valeurs, le modèle tel quel donne bien un ENPS unique qui mène à 1971, mais \textbf{de justesse}, et grâce à des valeurs contradictoires. Un léger changement des probabilités suffit à tout faire basculer : avec $P=50\,\%$ et $Q=60\,\%$, Nixon devient exactement indifférent à ces deux nœuds, et le jeu a alors \textbf{4 ENPS} (et 16 équilibres de Nash), dont un seul mène à 1971. Le modèle tel quel ne rationalise donc 1971 que dans une zone étroite de probabilités (voir la section 7).
 \end{erreur}
 
 % ====================================================================
@@ -350,7 +350,7 @@ Rien ne sort sans procès ($10$) $>$ secret gardé après un procès ($9$) $>$ s
 \end{discuter}
 
 \begin{landscape}
-\begin{center}{\large\bfseries Les gains cohérents et l'ENPS}\\[2pt]{\small Gains dans l'ordre \textcolor{nyt}{\textbf{Times}}, \textcolor{wp}{\textbf{Post}}, \textcolor{gov}{\textbf{Nixon}}. $P$ = juge local, $Q$ = Cour suprême ; valeurs pour $P=50\,\%$, $Q=60\,\%$. Fond jaune : feuilles où la règle unique change Nixon. Traits rouges épais : choix de l'ENPS.}\end{center}\vspace{-4pt}
+\begin{center}{\large\bfseries Les gains cohérents et l'ENPS}\\[2pt]{\small Gains dans l'ordre \textcolor{nyt}{\textbf{Times}}, \textcolor{wp}{\textbf{Post}}, \textcolor{gov}{\textbf{Nixon}}. $P$ = juge local, $Q$ = Cour suprême ; valeurs pour $P=46\,\%$, $Q=57\,\%$. Fond jaune : feuilles où la règle unique change Nixon. Traits rouges épais : choix de l'ENPS.}\end{center}\vspace{-4pt}
 \noindent\resizebox{\linewidth}{!}{\input{figures/q5-arbre-corrige}}
 \end{landscape}
 
@@ -363,7 +363,7 @@ Rien ne sort sans procès ($10$) $>$ secret gardé après un procès ($9$) $>$ s
 \end{simple}
 
 \subsection{Étape préalable : la valeur de chaque feuille}
-Quand une feuille contient un procès, le résultat dépend du verdict. Chaque joueur reçoit alors la \textbf{moyenne} de ses gains, pondérée par la chance de chaque verdict (le gain espéré). Avec $P=50\,\%$ (juge local) et $Q=60\,\%$ (Cour suprême) :
+Quand une feuille contient un procès, le résultat dépend du verdict. Chaque joueur reçoit alors la \textbf{moyenne} de ses gains, pondérée par la chance de chaque verdict (le gain espéré). Avec $P=46\,\%$ (juge local) et $Q=57\,\%$ (Cour suprême) :
 
 \begin{center}
 \footnotesize
@@ -373,31 +373,31 @@ Feuille & Verdicts possibles & Chance & Gains (\T{Times} ; \W{Post} ; \N{Nixon})
 \midrule
 \textbf{1} Times publie, pas de procès & aucun & $1$ & $(10\ ;\ 0\ ;\ -5)$ : les documents du Times sortent \\
 \addlinespace
-\textbf{2} Times poursuivi, Post muet & le Times gagne & $P=0{,}5$ & $(10-1\ ;\ 0\ ;\ -5-1)=(9\ ;\ 0\ ;\ -6)$ \\
- & le Times perd & $1-P=0{,}5$ & $(-5-1\ ;\ 0\ ;\ 10-1)=(-6\ ;\ 0\ ;\ 9)$ : rien ne sort \\
- & \textbf{moyenne} & & $\mathbf{(1{,}5\ ;\ 0\ ;\ 1{,}5)}$ \\
+\textbf{2} Times poursuivi, Post muet & le Times gagne & $P=0{,}46$ & $(10-1\ ;\ 0\ ;\ -5-1)=(9\ ;\ 0\ ;\ -6)$ \\
+ & le Times perd & $1-P=0{,}54$ & $(-5-1\ ;\ 0\ ;\ 10-1)=(-6\ ;\ 0\ ;\ 9)$ : rien ne sort \\
+ & \textbf{moyenne} & & $\mathbf{(0{,}9\ ;\ 0\ ;\ 2{,}1)}$ \\
 \addlinespace
-\textbf{3} Les deux poursuivis & les deux gagnent & $PQ=0{,}3$ & $(9\ ;\ 7\ ;\ -5-2=-7)$ \\
- & Times gagne, Post perd & $P(1-Q)=0{,}2$ & $(9\ ;\ -8\ ;\ -7)$ : les documents du Times sortent \\
- & Times perd, Post gagne & $(1-P)Q=0{,}3$ & $(-6\ ;\ 7\ ;\ -3-2=-5)$ : seuls ceux du Post sortent \\
- & les deux perdent & $(1-P)(1-Q)=0{,}2$ & $(-6\ ;\ -8\ ;\ 10-2=8)$ : rien ne sort \\
- & \textbf{moyenne} & & $\mathbf{(1{,}5\ ;\ 1\ ;\ -3{,}4)}$ \\
+\textbf{3} Les deux poursuivis & les deux gagnent & $PQ=0{,}2622$ & $(9\ ;\ 7\ ;\ -5-2=-7)$ \\
+ & Times gagne, Post perd & $P(1-Q)=0{,}1978$ & $(9\ ;\ -8\ ;\ -7)$ : les documents du Times sortent \\
+ & Times perd, Post gagne & $(1-P)Q=0{,}3078$ & $(-6\ ;\ 7\ ;\ -3-2=-5)$ : seuls ceux du Post sortent \\
+ & les deux perdent & $(1-P)(1-Q)=0{,}2322$ & $(-6\ ;\ -8\ ;\ 10-2=8)$ : rien ne sort \\
+ & \textbf{moyenne} & & $\mathbf{(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)}$ \\
 \addlinespace
-\textbf{4} Times poursuivi, Post libre & le Times gagne & $P=0{,}5$ & $(9\ ;\ 10\ ;\ -5-1=-6)$ \\
- & le Times perd & $1-P=0{,}5$ & $(-6\ ;\ 10\ ;\ -3-1=-4)$ : seuls ceux du Post sortent \\
- & \textbf{moyenne} & & $\mathbf{(1{,}5\ ;\ 10\ ;\ -5)}$ \\
+\textbf{4} Times poursuivi, Post libre & le Times gagne & $P=0{,}46$ & $(9\ ;\ 10\ ;\ -5-1=-6)$ \\
+ & le Times perd & $1-P=0{,}54$ & $(-6\ ;\ 10\ ;\ -3-1=-4)$ : seuls ceux du Post sortent \\
+ & \textbf{moyenne} & & $\mathbf{(0{,}9\ ;\ 10\ ;\ -4{,}92)}$ \\
 \addlinespace
 \textbf{5} Personne ne publie & aucun & $1$ & $(0\ ;\ 0\ ;\ 10)$ \\
 \addlinespace
-\textbf{6} Post seul, poursuivi & le Post gagne (juge local) & $P=0{,}5$ & $(0\ ;\ 10-3=7\ ;\ -3-1=-4)$ \\
- & le Post perd & $1-P=0{,}5$ & $(0\ ;\ -5-3=-8\ ;\ 10-1=9)$ : rien ne sort \\
- & \textbf{moyenne} & & $\mathbf{(0\ ;\ -0{,}5\ ;\ 2{,}5)}$ \\
+\textbf{6} Post seul, poursuivi & le Post gagne (juge local) & $P=0{,}46$ & $(0\ ;\ 10-3=7\ ;\ -3-1=-4)$ \\
+ & le Post perd & $1-P=0{,}54$ & $(0\ ;\ -5-3=-8\ ;\ 10-1=9)$ : rien ne sort \\
+ & \textbf{moyenne} & & $\mathbf{(0\ ;\ -1{,}1\ ;\ 3{,}02)}$ \\
 \addlinespace
 \textbf{7} Post seul, pas de procès & aucun & $1$ & $(0\ ;\ 10\ ;\ -3)$ \\
 \bottomrule
 \end{tabularx}
 \end{center}
-Exemple de calcul détaillé, feuille 3, pour Nixon : $0{,}3\times(-7)+0{,}2\times(-7)+0{,}3\times(-5)+0{,}2\times8=-2{,}1-1{,}4-1{,}5+1{,}6=-3{,}4$. Les chances font bien $0{,}3+0{,}2+0{,}3+0{,}2=1$.
+Exemple de calcul détaillé, feuille 3, pour Nixon : $0{,}2622\times(-7)+0{,}1978\times(-7)+0{,}3078\times(-5)+0{,}2322\times8=-1{,}835-1{,}385-1{,}539+1{,}858=-2{,}90$. Les chances font bien $0{,}2622+0{,}1978+0{,}3078+0{,}2322=1$.
 
 \subsection{Par où commencer ?}
 Les derniers nœuds sont ceux dont les deux branches mènent directement à des feuilles : $x_3$ et $x_5$, deux décisions de Nixon. On les résout en premier (étapes 1 et 2), puis les nœuds juste au-dessus : $x_2$ et $x_4$, le Post (étapes 3 et 4). On termine par $x_1$, Nixon (étape 5), puis $x_0$, le Times (étape 6).
@@ -409,16 +409,16 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare son propre gain :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Laisser faire} (feuille 4) : le Post publie librement. Si le Times gagne son procès, ses documents sortent ($-6$) ; sinon, seuls ceux du Post sortent ($-4$). En moyenne : $0{,}5\times(-6)+0{,}5\times(-4)=\mathbf{-5}$.
-\item \emph{Poursuivre} (feuille 3) : un procès de plus, mais avec $20\,\%$ de chances que les deux censures tiennent et que le secret soit gardé : $\mathbf{-3{,}4}$.
+\item \emph{Laisser faire} (feuille 4) : le Post publie librement. Si le Times gagne son procès, ses documents sortent ($-6$) ; sinon, seuls ceux du Post sortent ($-4$). En moyenne : $0{,}46\times(-6)+0{,}54\times(-4)=\mathbf{-4{,}92}$.
+\item \emph{Poursuivre} (feuille 3) : un procès de plus, mais avec $23{,}2\,\%$ de chances que les deux censures tiennent et que le secret soit gardé : $\mathbf{-2{,}90}$.
 \end{itemize}
-\textbf{Choix :} $-3{,}4>-5$, donc \textbf{Nixon poursuit le Post}. Il y gagne $1{,}6$.
+\textbf{Choix :} $-2{,}90>-4{,}92$, donc \textbf{Nixon poursuit le Post}. Il y gagne $2{,}02$.
 
 \textbf{En mots.} Le second procès lui coûte $1$, mais lui offre une vraie chance de tout garder secret. Si le Post publiait sans risque, Nixon perdrait cette chance.
 
-\textbf{Condition générale :} $13\,(1-P)(1-Q)>1$. Ici $13\times0{,}5\times0{,}4=2{,}6>1$. Elle tient tant que la Cour suprême n'est pas trop favorable aux journaux.
+\textbf{Condition générale :} $13\,(1-P)(1-Q)>1$. Ici $13\times0{,}54\times0{,}43=3{,}02>1$. Elle tient tant que la Cour suprême n'est pas trop favorable aux journaux.
 
-\textbf{On retient :} le nœud $x_3$ vaut désormais $(1{,}5\ ;\ 1\ ;\ -3{,}4)$.
+\textbf{On retient :} le nœud $x_3$ vaut désormais $(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)$.
 \end{etape}
 \begin{etape}{Étape 2 · Nixon face au Post seul ($x_5$)}
 \begin{center}\resizebox{!}{2.1cm}{\input{figures/q5-etape-2}}\end{center}
@@ -427,18 +427,18 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Poursuivre} (feuille 6) : le Post seul n'a que le juge local. Il gagne avec $50\,\%$ (seuls ses documents sortent : $-4$), il perd avec $50\,\%$ (rien ne sort : $9$). En moyenne : $0{,}5\times(-4)+0{,}5\times9=\mathbf{2{,}5}$.
+\item \emph{Poursuivre} (feuille 6) : le Post seul n'a que le juge local. Il gagne avec $46\,\%$ (seuls ses documents sortent : $-4$), il perd avec $54\,\%$ (rien ne sort : $9$). En moyenne : $0{,}46\times(-4)+0{,}54\times9=\mathbf{3{,}02}$.
 \item \emph{Laisser faire} (feuille 7) : $\mathbf{-3}$.
 \end{itemize}
-\textbf{Choix :} $2{,}5>-3$, donc \textbf{Nixon poursuivrait le Post seul}.
+\textbf{Choix :} $3{,}02>-3$, donc \textbf{Nixon poursuivrait le Post seul}.
 
-\textbf{En mots.} Une chance sur deux de garder tout le secret, pour un procès qui coûte $1$ : c'est très rentable.
+\textbf{En mots.} Plus d'une chance sur deux ($54\,\%$) de garder tout le secret, pour un procès qui coûte $1$ : c'est très rentable.
 
 \textbf{Condition générale :} $9-13P>-3$, soit $P<92{,}3\,\%$.
 
 \textbf{Pourquoi résoudre un nœud qui ne sera jamais atteint ?} Une stratégie doit dire ce que Nixon ferait à \emph{chaque} nœud (cours S6, diapositives 14--18). Et ce choix détermine ce que ferait le Post seul (étape 4).
 
-\textbf{On retient :} $x_5$ vaut $(0\ ;\ -0{,}5\ ;\ 2{,}5)$.
+\textbf{On retient :} $x_5$ vaut $(0\ ;\ -1{,}1\ ;\ 3{,}02)$.
 \end{etape}
 \begin{etape}{Étape 3 · le Post en relais ($x_2$)}
 \begin{center}\resizebox{!}{2.1cm}{\input{figures/q5-etape-3}}\end{center}
@@ -449,16 +449,16 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Publier} (feuille 3) : il est jugé avec le Times et l'affaire va jusqu'à la Cour suprême. Il gagne avec $Q=60\,\%$ ($10-3=7$), il perd avec $40\,\%$ ($-5-3=-8$). En moyenne : $0{,}6\times7+0{,}4\times(-8)=4{,}2-3{,}2=\mathbf{1}$.
+\item \emph{Publier} (feuille 3) : il est jugé avec le Times et l'affaire va jusqu'à la Cour suprême. Il gagne avec $Q=57\,\%$ ($10-3=7$), il perd avec $43\,\%$ ($-5-3=-8$). En moyenne : $0{,}57\times7+0{,}43\times(-8)=3{,}99-3{,}44=\mathbf{0{,}55}$.
 \item \emph{Se taire} (feuille 2) : $\mathbf{0}$.
 \end{itemize}
-\textbf{Choix :} $1>0$, donc \textbf{le Post publie}.
+\textbf{Choix :} $0{,}55>0$, donc \textbf{le Post publie}.
 
-\textbf{En mots.} Le Post accepte le procès parce que la Cour suprême lui donne assez de chances : $60\,\%$, au-dessus de son seuil.
+\textbf{En mots.} Le Post accepte le procès parce que la Cour suprême lui donne assez de chances : $57\,\%$, au-dessus de son seuil.
 
 \textbf{Condition générale :} $15Q-8\ge0$, soit $Q\ge53{,}3\,\%$.
 
-\textbf{On retient :} $x_2$ vaut $(1{,}5\ ;\ 1\ ;\ -3{,}4)$.
+\textbf{On retient :} $x_2$ vaut $(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)$.
 \end{etape}
 \begin{etape}{Étape 4 · le Post seul ($x_4$)}
 \begin{center}\resizebox{!}{2.1cm}{\input{figures/q5-etape-4}}\end{center}
@@ -469,12 +469,12 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Publier} (feuille 6) : face au seul juge local, il gagne avec $P=50\,\%$ ($7$) et perd avec $50\,\%$ ($-8$). En moyenne : $0{,}5\times7+0{,}5\times(-8)=\mathbf{-0{,}5}$.
+\item \emph{Publier} (feuille 6) : face au seul juge local, il gagne avec $P=46\,\%$ ($7$) et perd avec $54\,\%$ ($-8$). En moyenne : $0{,}46\times7+0{,}54\times(-8)=\mathbf{-1{,}1}$.
 \item \emph{Se taire} (feuille 5) : $\mathbf{0}$.
 \end{itemize}
-\textbf{Choix :} $-0{,}5<0$, donc \textbf{le Post se tairait}.
+\textbf{Choix :} $-1{,}1<0$, donc \textbf{le Post se tairait}.
 
-\textbf{En mots.} Seul, le Post n'a que le juge local, moins favorable ($50\,\%$, sous son seuil de $53{,}3\,\%$). C'est toute la différence avec l'étape 3 : \emph{c'est le Times qui lui ouvre la voie de la Cour suprême}.
+\textbf{En mots.} Seul, le Post n'a que le juge local, moins favorable ($46\,\%$, sous son seuil de $53{,}3\,\%$). C'est toute la différence avec l'étape 3 : \emph{c'est le Times qui lui ouvre la voie de la Cour suprême}.
 
 \textbf{Condition générale :} il publierait seul si $15P-8\ge0$, soit $P\ge53{,}3\,\%$.
 
@@ -489,16 +489,16 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Poursuivre} (suite : feuille 3) : $\mathbf{-3{,}4}$.
+\item \emph{Poursuivre} (suite : feuille 3) : $\mathbf{-2{,}90}$.
 \item \emph{Laisser faire} (feuille 1) : les documents du Times sortent, $\mathbf{-5}$.
 \end{itemize}
-\textbf{Choix :} $-3{,}4>-5$, donc \textbf{Nixon poursuit le Times}.
+\textbf{Choix :} $-2{,}90>-5$, donc \textbf{Nixon poursuit le Times}.
 
-\textbf{En mots.} Nixon sait qu'attaquer le Times déclenchera le relais du Post et un second procès. Même ainsi, deux procès avec $20\,\%$ de chances de garder le secret valent mieux que laisser tout sortir.
+\textbf{En mots.} Nixon sait qu'attaquer le Times déclenchera le relais du Post et un second procès. Même ainsi, deux procès avec $23{,}2\,\%$ de chances de garder le secret valent mieux que laisser tout sortir.
 
-\textbf{Condition générale :} $13\,(1-P)(1-Q)>2P$. Ici $2{,}6>1$.
+\textbf{Condition générale :} $13\,(1-P)(1-Q)>2P$. Ici $3{,}02>0{,}92$.
 
-\textbf{On retient :} $x_1$ vaut $(1{,}5\ ;\ 1\ ;\ -3{,}4)$.
+\textbf{On retient :} $x_1$ vaut $(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)$.
 \end{etape}
 \begin{etape}{Étape 6 · le Times ($x_0$)}
 \begin{center}\resizebox{!}{2.1cm}{\input{figures/q5-etape-6}}\end{center}
@@ -509,12 +509,12 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 
 \textbf{Il compare :}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
-\item \emph{Publier} (feuille 3) : face au juge local, il gagne avec $P=50\,\%$ ($10-1=9$) et perd avec $50\,\%$ ($-5-1=-6$). En moyenne : $0{,}5\times9+0{,}5\times(-6)=\mathbf{1{,}5}$.
+\item \emph{Publier} (feuille 3) : face au juge local, il gagne avec $P=46\,\%$ ($10-1=9$) et perd avec $54\,\%$ ($-5-1=-6$). En moyenne : $0{,}46\times9+0{,}54\times(-6)=\mathbf{0{,}9}$.
 \item \emph{Ne pas publier} (feuille 5) : $\mathbf{0}$.
 \end{itemize}
-\textbf{Choix :} $1{,}5>0$, donc \textbf{le Times publie}.
+\textbf{Choix :} $0{,}9>0$, donc \textbf{le Times publie}.
 
-\textbf{En mots.} Le Times sait qu'il sera poursuivi. Il publie parce que ses chances ($50\,\%$) dépassent son seuil ($40\,\%$) : son procès lui coûte peu ($1$) par rapport au scoop ($10$).
+\textbf{En mots.} Le Times sait qu'il sera poursuivi. Il publie parce que ses chances ($46\,\%$) dépassent son seuil ($40\,\%$) : son procès lui coûte peu ($1$) par rapport au scoop ($10$).
 
 \textbf{Condition générale :} $15P-6\ge0$, soit $P\ge40\,\%$.
 \end{etape}
@@ -527,12 +527,12 @@ Les derniers nœuds sont ceux dont les deux branches mènent directement à des 
 \toprule
 Étape & Nœud et joueur & Il compare (son propre gain) & Choix \\
 \midrule
-1 & $x_3$ \N{Nixon} face au Post & poursuivre (feuille 3) : $-3{,}4$ \ contre \ laisser faire (feuille 4) : $-5$ & \textbf{poursuivre} \\
-1 & $x_5$ \N{Nixon} face au Post seul & poursuivre (feuille 6) : $2{,}5$ \ contre \ laisser faire (feuille 7) : $-3$ & \textbf{poursuivre} \\
-2 & $x_2$ \W{Post} en relais & publier (suite : feuille 3) : $1$ \ contre \ se taire (feuille 2) : $0$ & \textbf{publier} \\
-2 & $x_4$ \W{Post} seul & publier (suite : feuille 6) : $-0{,}5$ \ contre \ se taire (feuille 5) : $0$ & \textbf{se taire} \\
-3 & $x_1$ \N{Nixon} face au Times & poursuivre (suite : feuille 3) : $-3{,}4$ \ contre \ laisser faire (feuille 1) : $-5$ & \textbf{poursuivre} \\
-4 & $x_0$ \T{Times} & publier (suite : feuille 3) : $1{,}5$ \ contre \ se taire (suite : feuille 5) : $0$ & \textbf{publier} \\
+1 & $x_3$ \N{Nixon} face au Post & poursuivre (feuille 3) : $-2{,}90$ \ contre \ laisser faire (feuille 4) : $-4{,}92$ & \textbf{poursuivre} \\
+1 & $x_5$ \N{Nixon} face au Post seul & poursuivre (feuille 6) : $3{,}02$ \ contre \ laisser faire (feuille 7) : $-3$ & \textbf{poursuivre} \\
+2 & $x_2$ \W{Post} en relais & publier (suite : feuille 3) : $0{,}55$ \ contre \ se taire (feuille 2) : $0$ & \textbf{publier} \\
+2 & $x_4$ \W{Post} seul & publier (suite : feuille 6) : $-1{,}1$ \ contre \ se taire (feuille 5) : $0$ & \textbf{se taire} \\
+3 & $x_1$ \N{Nixon} face au Times & poursuivre (suite : feuille 3) : $-2{,}90$ \ contre \ laisser faire (feuille 1) : $-5$ & \textbf{poursuivre} \\
+4 & $x_0$ \T{Times} & publier (suite : feuille 3) : $0{,}9$ \ contre \ se taire (suite : feuille 5) : $0$ & \textbf{publier} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -571,19 +571,19 @@ Joueur & Stratégie d'équilibre (un choix à chacun de ses nœuds) \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Résultat :} le chemin $x_0\to x_1\to x_2\to x_3\to$ \textbf{feuille 3}. Le Times publie, Nixon le poursuit, le Post publie à son tour, Nixon le poursuit aussi. \textbf{C'est 1971.} Gains espérés : $\mathbf{(1{,}5\ ;\ 1\ ;\ -3{,}4)}$.
+\textbf{Résultat :} le chemin $x_0\to x_1\to x_2\to x_3\to$ \textbf{feuille 3}. Le Times publie, Nixon le poursuit, le Post publie à son tour, Nixon le poursuit aussi. \textbf{C'est 1971.} Gains espérés : $\mathbf{(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)}$.
 
-Une fois à la feuille 3, les tribunaux tranchent (verdicts indépendants, $P=0{,}5$ et $Q=0{,}6$) :
+Une fois à la feuille 3, les tribunaux tranchent (verdicts indépendants, $P=0{,}46$ et $Q=0{,}57$) :
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\fill[wp!85] (0,0) rectangle (3,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (1.5,0.325){les deux gagnent\\$PQ=30\,\%$};
-\fill[wp!55] (3,0) rectangle (6,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (4.5,0.325){Post seul gagne\\$(1-P)Q=30\,\%$};
-\fill[nyt!60] (6,0) rectangle (8,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (7,0.325){Times seul\\$20\,\%$};
-\fill[gov!75] (8,0) rectangle (10,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (9,0.325){aucun\\$20\,\%$};
+\fill[wp!85] (0,0) rectangle (2.622,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (1.311,0.325){les deux gagnent\\$PQ=26{,}2\,\%$};
+\fill[wp!55] (2.622,0) rectangle (5.7,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (4.161,0.325){Post seul gagne\\$(1-P)Q=30{,}8\,\%$};
+\fill[nyt!60] (5.7,0) rectangle (7.678,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (6.689,0.325){Times seul\\$19{,}8\,\%$};
+\fill[gov!75] (7.678,0) rectangle (10,0.65); \node[font=\scriptsize\bfseries,white,align=center] at (8.839,0.325){aucun\\$23{,}2\,\%$};
 \draw[black!50] (0,0) rectangle (10,0.65);
 \end{tikzpicture}
-\caption{Les verdicts possibles dans la feuille 3. En 1971, les deux journaux ont gagné (30\,\%). Le secret n'est gardé que si les deux perdent (20\,\%).}
+\caption{Les verdicts possibles dans la feuille 3. En 1971, les deux journaux ont gagné ($26{,}2\,\%$). Le secret n'est gardé que si les deux perdent ($23{,}2\,\%$).}
 \end{figure}
 
 
@@ -595,12 +595,12 @@ La définition de l'ENPS demande un équilibre de Nash dans \emph{chacun} des 6 
 \toprule
 Sous-jeu & Choix de l'ENPS dedans & Personne ne gagne à dévier \\
 \midrule
-$x_3$ & Nixon poursuit & laisser faire : $-5<-3{,}4$ \\
-$x_5$ & Nixon poursuit & laisser faire : $-3<2{,}5$ \\
-$x_2$ & Post publie ; Nixon poursuit en $x_3$ & Post : se taire $0<1$ ; Nixon : laisser faire $-5<-3{,}4$ \\
-$x_4$ & Post se tait ; Nixon poursuivrait en $x_5$ & Post : publier $-0{,}5<0$ ; Nixon : changer $x_5$ ne change rien, car $x_5$ n'est pas atteint \\
-$x_1$ & Nixon poursuit ($x_1$, $x_3$) ; Post publie & Nixon : laisser faire le Times $-5<-3{,}4$, laisser faire le Post $-5<-3{,}4$ ; Post : se taire $0<1$ \\
-$x_0$ (tout le jeu) & tous les choix ci-dessus & Times : se taire $0<1{,}5$ ; Post et Nixon : comme ci-dessus \\
+$x_3$ & Nixon poursuit & laisser faire : $-4{,}92<-2{,}90$ \\
+$x_5$ & Nixon poursuit & laisser faire : $-3<3{,}02$ \\
+$x_2$ & Post publie ; Nixon poursuit en $x_3$ & Post : se taire $0<0{,}55$ ; Nixon : laisser faire $-4{,}92<-2{,}90$ \\
+$x_4$ & Post se tait ; Nixon poursuivrait en $x_5$ & Post : publier $-1{,}1<0$ ; Nixon : changer $x_5$ ne change rien, car $x_5$ n'est pas atteint \\
+$x_1$ & Nixon poursuit ($x_1$, $x_3$) ; Post publie & Nixon : laisser faire le Times $-5<-2{,}90$, laisser faire le Post $-4{,}92<-2{,}90$ ; Post : se taire $0<0{,}55$ \\
+$x_0$ (tout le jeu) & tous les choix ci-dessus & Times : se taire $0<0{,}9$ ; Post et Nixon : comme ci-dessus \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -614,8 +614,8 @@ Sur les 64 profils de stratégies, \textbf{4 sont des équilibres de Nash}. Tous
 Post seul ($x_4$) & Nixon face au Post seul ($x_5$) & Parfait en sous-jeux ? \\
 \midrule
 se taire & poursuivre & \textbf{oui : c'est l'ENPS} \\
-publier & poursuivre & non : dans le sous-jeu $x_4$, publier lui rapporte $-0{,}5<0$ \\
-se taire & laisser faire & non : dans le sous-jeu $x_5$, Nixon gagnerait $2{,}5>-3$ en poursuivant \\
+publier & poursuivre & non : dans le sous-jeu $x_4$, publier lui rapporte $-1{,}1<0$ \\
+se taire & laisser faire & non : dans le sous-jeu $x_5$, Nixon gagnerait $3{,}02>-3$ en poursuivant \\
 publier & laisser faire & non : même raison en $x_5$ \\
 \bottomrule
 \end{tabular}
@@ -624,23 +624,23 @@ Ces trois profils sont des équilibres de Nash parce que $x_4$ et $x_5$ ne sont 
 
 
 \subsection{La même résolution avec vos équations d'origine}
-Pour comparer, voici l'induction à rebours avec vos équations telles quelles ($P=50\,\%$, $Q=60\,\%$) :
+Pour comparer, voici l'induction à rebours avec vos équations telles quelles ($P=46\,\%$, $Q=57\,\%$) :
 \begin{center}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}X@{}}
 \toprule
 Nœud & Joueur & Comparaison et choix \\
 \midrule
-$x_3$ & Nixon face au Post & poursuivre (feuille 3) : $-5$ ; laisser faire (feuille 4) : $-5$. \textbf{Égalité} : les deux choix sont optimaux. \\
-$x_5$ & Nixon face au Post seul & $-2{,}5>-3$ : poursuivre. \\
-$x_2$ & Post en relais & si Nixon poursuit : $1>0$ ; s'il laisse faire : $10>0$. Publier dans les deux cas. \\
-$x_4$ & Post seul & $-0{,}5<0$ : se taire. \\
-$x_1$ & Nixon face au Times & poursuivre mène à $-5$ (feuille 3 ou 4) ; laisser faire : $-5$. \textbf{Égalité}. \\
-$x_0$ & Times & publier rapporte $10$ (feuille 1) ou $1{,}5$ (feuille 3 ou 4), toujours plus que $0$ : publier. \\
+$x_3$ & Nixon face au Post & poursuivre (feuille 3) : $-4{,}83$ ; laisser faire (feuille 4) : $-4{,}92$. Poursuivre, à \textbf{$0{,}09$ près}. \\
+$x_5$ & Nixon face au Post seul & $-2{,}38>-3$ : poursuivre. \\
+$x_2$ & Post en relais & Nixon poursuivra : $0{,}55>0$. Publier. \\
+$x_4$ & Post seul & $-1{,}1<0$ : se taire. \\
+$x_1$ & Nixon face au Times & poursuivre (suite : feuille 3) : $-4{,}83$ ; laisser faire : $-5$. Poursuivre, à \textbf{$0{,}17$ près}. \\
+$x_0$ & Times & publier (suite : feuille 3) : $0{,}9>0$ : publier. \\
 \bottomrule
 \end{tabularx}
 \end{center}
-Avec deux égalités, il y a $2\times2=4$ ENPS :
+L'ENPS est unique et mène aussi à 1971, mais avec des écarts très faibles. Il suffit que les probabilités bougent un peu pour qu'ils disparaissent : avec $P=50\,\%$ et $Q=60\,\%$, Nixon est exactement indifférent en $x_3$ et en $x_1$, et il y a $2\times2=4$ ENPS :
 \begin{center}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
@@ -655,7 +655,7 @@ laisser faire & laisser faire & feuille 1 : aucun procès \\
 \end{tabular}
 \end{center}
 \begin{erreur}
-1971 n'est qu'un ENPS parmi quatre, et seulement parce que Nixon est indifférent : on ne peut pas dire que le modèle \emph{explique} pourquoi Nixon a poursuivi. Avec les gains cohérents, ces égalités disparaissent ($-3{,}4$ contre $-5$ aux deux nœuds) et 1971 devient l'unique ENPS.
+Avec vos équations, le résultat de 1971 tient à des écarts de $0{,}09$ et $0{,}17$, qui viennent des valeurs contradictoires de Nixon : on ne peut pas dire que le modèle \emph{explique} solidement pourquoi Nixon a poursuivi. Avec les gains cohérents, les écarts deviennent nets ($-2{,}90$ contre $-4{,}92$ et contre $-5$) et 1971 reste l'unique ENPS sur une large zone de probabilités.
 \end{erreur}
 
 % ====================================================================
@@ -673,10 +673,10 @@ x_1\ \text{(\N{Nixon} contre le Times)} :\quad & 8-15P-13Q+13PQ>-5 &&\iff 13(1-P
 
 \subsection{Les intervalles}
 \begin{align*}
-\text{pour } P=50\,\% :\quad & 53{,}3\,\%\le Q<1-\frac{2}{13}\approx84{,}6\,\%,\\
-\text{pour } Q=60\,\% :\quad & 40\,\%\le P<\frac{13\times0{,}4}{13\times0{,}4+2}\approx72{,}2\,\%.
+\text{pour } P=46\,\% :\quad & 53{,}3\,\%\le Q<1-\frac{1}{13\times0{,}54}\approx85{,}8\,\%,\\
+\text{pour } Q=57\,\% :\quad & 40\,\%\le P<\frac{13\times0{,}43}{13\times0{,}43+2}\approx73{,}6\,\%.
 \end{align*}
-Avec vos équations d'origine, ces intervalles sont beaucoup plus étroits : $53{,}3\,\%\le Q<60\,\%$ pour $P=50\,\%$, et $40\,\%\le P<50\,\%$ pour $Q=60\,\%$. C'est pourquoi le point ($P=50\,\%$, $Q=60\,\%$) tombe exactement sur la frontière.
+Avec vos équations d'origine, ces intervalles sont beaucoup plus étroits : $53{,}3\,\%\le Q<60{,}6\,\%$ pour $P=46\,\%$, et $40\,\%\le P<53{,}1\,\%$ pour $Q=57\,\%$. Le point ($P=46\,\%$, $Q=57\,\%$) y est, mais tout près de la frontière.
 
 \begin{figure}[H]
 \centering
@@ -685,13 +685,13 @@ Avec vos équations d'origine, ces intervalles sont beaucoup plus étroits : $53
 \node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=5.2cm,height=5.2cm]{figures/#1}};
 \draw[black!50] (0,0) rectangle (1,1);
 \foreach \t/\l in {0/0,0.25/25,0.5/50,0.75/75,1/100}{\draw (\t,0)--(\t,-0.02) node[below,font=\scriptsize]{\l\,\%};\draw (0,\t)--(-0.02,\t) node[left,font=\scriptsize]{\l\,\%};}
-\fill[gov] (0.5,0.6) circle (2.4pt); \draw[white,line width=0.8pt] (0.5,0.6) circle (2.4pt);
+\fill[gov] (0.46,0.57) circle (2.4pt); \draw[white,line width=0.8pt] (0.46,0.57) circle (2.4pt);
 \node[font=\small\bfseries,above] at (0.5,1.01) {#2};
 \node[font=\scriptsize,below] at (0.5,-0.11) {$P$ : juge local};
 \node[font=\scriptsize,rotate=90,above] at (-0.17,0.5) {$Q$ : Cour suprême};
 \end{tikzpicture}}
 \zonepic{q5-zone-groupe.png}{Vos équations d'origine}\hspace{1cm}\zonepic{q5-zone-corrige.png}{Gains cohérents}
-\caption{En vert : les couples ($P$, $Q$) pour lesquels l'ENPS est unique et mène à 1971. Point rouge : $P=50\,\%$, $Q=60\,\%$. À gauche, il est sur la frontière (égalités) ; à droite, il est bien à l'intérieur.}
+\caption{En vert : les couples ($P$, $Q$) pour lesquels l'ENPS est unique et mène à 1971. Point rouge : $P=46\,\%$, $Q=57\,\%$. À gauche, il est juste à l'intérieur, tout près de la frontière ; à droite, il est bien à l'intérieur.}
 \end{figure}
 
 \subsection{Conséquence pour vos réponses aux consignes 3 et 4}
@@ -705,7 +705,7 @@ Nixon poursuit\dots & Avec vos équations & Avec les gains cohérents \\
 le Times, si le Post publiera librement (feuille 4 contre 1) & $P<50\,\%$ & $P<50\,\%$ (inchangé) \\
 le Times, si le Post se taira (feuille 2 contre 1) & $P<80\,\%$ & $P<93{,}3\,\%$ \\
 le Post seul (feuille 6 contre 7) & $P<66{,}7\,\%$ & $P<92{,}3\,\%$ \\
-les deux (feuille 3 contre 4) & $Q<\frac{2-P}{3-P}$ (60\,\% si $P=50\,\%$) & $(1-P)(1-Q)>\frac1{13}$ (84,6\,\% si $P=50\,\%$) \\
+les deux (feuille 3 contre 4) & $Q<\frac{2-P}{3-P}$ (60,6\,\% si $P=46\,\%$) & $(1-P)(1-Q)>\frac1{13}$ (85,8\,\% si $P=46\,\%$) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -723,14 +723,14 @@ les deux (feuille 3 contre 4) & $Q<\frac{2-P}{3-P}$ (60\,\% si $P=50\,\%$) & $(1
 \end{itemize}
 Une même situation a donc la même valeur dans tous les sous-jeux. Par exemple, « le secret est gardé » vaut $10$ dans la feuille 5 et $10-1$ après une censure réussie.
 
-\textbf{ENPS.} Par induction à rebours ($P=50\,\%$, $Q=60\,\%$) : Nixon poursuit le Post ($-3{,}4>-5$) ; le Post publie en relais ($1>0$) ; Nixon poursuit le Times ($-3{,}4>-5$) ; seul, le Post se tairait ($-0{,}5<0$) car Nixon le poursuivrait ($2{,}5>-3$) ; le Times publie ($1{,}5>0$). L'ENPS est unique :
+\textbf{ENPS.} Par induction à rebours ($P=46\,\%$, $Q=57\,\%$) : Nixon poursuit le Post ($-2{,}90>-4{,}92$) ; le Post publie en relais ($0{,}55>0$) ; Nixon poursuit le Times ($-2{,}90>-5$) ; seul, le Post se tairait ($-1{,}1<0$) car Nixon le poursuivrait ($3{,}02>-3$) ; le Times publie ($0{,}9>0$). L'ENPS est unique :
 \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt]
 \item Times : publier ;
 \item Post : publier en relais, se taire s'il est seul ;
 \item Nixon : poursuivre à ses trois nœuds.
 \end{itemize}
 
-\textbf{Résultat associé :} feuille 3, les deux journaux publient et sont poursuivis, gains espérés $(1{,}5\ ;\ 1\ ;\ -3{,}4)$. C'est exactement l'enchaînement de 1971, qui est donc rationalisé. Il tient pour $40\,\%\le P<72{,}2\,\%$ (avec $Q=60\,\%$) et $53{,}3\,\%\le Q<84{,}6\,\%$ (avec $P=50\,\%$). Les 3 autres équilibres de Nash ne diffèrent qu'aux nœuds jamais atteints et reposent sur des choix non crédibles : l'ENPS les élimine.
+\textbf{Résultat associé :} feuille 3, les deux journaux publient et sont poursuivis, gains espérés $(0{,}9\ ;\ 0{,}55\ ;\ -2{,}90)$. C'est exactement l'enchaînement de 1971, qui est donc rationalisé. Il tient pour $40\,\%\le P<73{,}6\,\%$ (avec $Q=57\,\%$) et $53{,}3\,\%\le Q<85{,}8\,\%$ (avec $P=46\,\%$). Les 3 autres équilibres de Nash ne diffèrent qu'aux nœuds jamais atteints et reposent sur des choix non crédibles : l'ENPS les élimine.
 \end{reponse}
 
 % ====================================================================
@@ -738,7 +738,7 @@ Une même situation a donc la même valeur dans tous les sous-jeux. Par exemple,
 
 \paragraph{Faut-il estimer de « vraies » valeurs de gains ?} Non. Les gains sont des \emph{hypothèses de modélisation}, en points d'utilité. Ce que la consigne demande, c'est qu'ils soient \textbf{cohérents} (bon classement, une règle par joueur) et qu'ils \textbf{expliquent} l'issue. Ce qui compte vraiment, ce sont les \textbf{seuils} : ils disent pour quelles valeurs le résultat change.
 
-\paragraph{Pourquoi le Times n'est-il jugé que par le juge local dans la feuille 3 ?} C'est votre choix de modélisation (verdicts indépendants). Historiquement, les deux affaires ont été jointes devant la Cour suprême : le Times aurait alors une chance de gagner $P+(1-P)Q=80\,\%$, et son gain dans la feuille 3 deviendrait $15\times0{,}8-6=6$. Cela renforce sa décision de publier, sans changer l'ENPS. À mentionner comme limite si vous gardez la version actuelle.
+\paragraph{Pourquoi le Times n'est-il jugé que par le juge local dans la feuille 3 ?} C'est votre choix de modélisation (verdicts indépendants). Historiquement, les deux affaires ont été jointes devant la Cour suprême : le Times aurait alors une chance de gagner $P+(1-P)Q=76{,}8\,\%$, et son gain dans la feuille 3 deviendrait $15\times0{,}768-6\approx5{,}52$. Cela renforce sa décision de publier, sans changer l'ENPS. À mentionner comme limite si vous gardez la version actuelle.
 
 \paragraph{Et si l'on tenait compte des articles déjà parus avant la censure ($\theta$) ?} Un journal censuré garderait une partie de son gain et Nixon éviterait moins de dégâts. Les seuils des journaux baisseraient et ceux de Nixon aussi. C'est une extension possible, non demandée par la consigne.
 
