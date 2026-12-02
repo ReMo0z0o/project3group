@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={font=\scriptsize,fill=white,inner sep=1pt,sloped},eq/.style={line width=1.8pt,draw=gov},br/.style={line width=0.6pt,draw=black!55}]
+\draw[eq] (0.4,-7.928125)--(2.6,-4.56875) node[lab,midway,above]{Publish};
+\draw[br] (0.4,-7.928125)--(5.0,-11.2875) node[lab,midway,below]{Do not publish};
+\draw[eq] (2.6,-4.56875)--(5.0,-2.6875) node[lab,midway,above]{Sue};
+\draw[br] (2.6,-4.56875)--(9.6,-6.449999999999999) node[lab,midway,below]{Let it go};
+\draw[eq] (5.0,-2.6875)--(7.4,-1.075) node[lab,midway,above]{Publish};
+\draw[br] (5.0,-2.6875)--(9.6,-4.3) node[lab,midway,below]{Do not publish};
+\draw[eq] (7.4,-1.075)--(9.6,0.0) node[lab,midway,above]{Sue};
+\draw[br] (7.4,-1.075)--(9.6,-2.15) node[lab,midway,below]{Let it go};
+\draw[br] (5.0,-11.2875)--(7.4,-9.675) node[lab,midway,above]{Publish};
+\draw[eq] (5.0,-11.2875)--(9.6,-12.899999999999999) node[lab,midway,below]{Do not publish};
+\draw[eq] (7.4,-9.675)--(9.6,-8.6) node[lab,midway,above]{Sue};
+\draw[br] (7.4,-9.675)--(9.6,-10.75) node[lab,midway,below]{Let it go};
+\fill[nyt] (0.4,-7.928125) circle (4pt); \node[font=\small\bfseries,text=nyt,above left=3pt and -2pt] at (0.4,-7.928125) {N-YT}; \node[font=\scriptsize,text=black!50,below=3pt] at (0.4,-7.928125) {$x_0$};
+\fill[gov] (2.6,-4.56875) circle (4pt); \node[font=\small\bfseries,text=gov,above left=3pt and -2pt] at (2.6,-4.56875) {Nixon}; \node[font=\scriptsize,text=black!50,below=3pt] at (2.6,-4.56875) {$x_1$};
+\fill[wp] (5.0,-2.6875) circle (4pt); \node[font=\small\bfseries,text=wp,above left=3pt and -2pt] at (5.0,-2.6875) {Post}; \node[font=\scriptsize,text=black!50,below=3pt] at (5.0,-2.6875) {$x_2$};
+\fill[gov] (7.4,-1.075) circle (4pt); \node[font=\small\bfseries,text=gov,above left=3pt and -2pt] at (7.4,-1.075) {Nixon}; \node[font=\scriptsize,text=black!50,below=3pt] at (7.4,-1.075) {$x_3$};
+\fill[wp] (5.0,-11.2875) circle (4pt); \node[font=\small\bfseries,text=wp,above left=3pt and -2pt] at (5.0,-11.2875) {Post}; \node[font=\scriptsize,text=black!50,below=3pt] at (5.0,-11.2875) {$x_4$};
+\fill[gov] (7.4,-9.675) circle (4pt); \node[font=\small\bfseries,text=gov,above left=3pt and -2pt] at (7.4,-9.675) {Nixon}; \node[font=\scriptsize,text=black!50,below=3pt] at (7.4,-9.675) {$x_5$};
+\fill (9.6,0.0) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,0.0) {\textbf{Outcome 3} · both newspapers sued\\\textcolor{nyt}{\textbf{N-YT} : $15P-6$ $=\mathbf{0.9}$}\\\textcolor{wp}{\textbf{Post} : $15Q-8$ $=\mathbf{0.55}$}\\\textcolor{gov}{\textbf{Nixon} : $PQ-3P-3Q-2$ $=\mathbf{-4.83}$}};
+\fill (9.6,-2.15) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-2.15) {\textbf{Outcome 4} · N-YT sued, Post publishes freely\\\textcolor{nyt}{\textbf{N-YT} : $15P-6$ $=\mathbf{0.9}$}\\\textcolor{wp}{\textbf{Post} : $\mathbf{10}$}\\\textcolor{gov}{\textbf{Nixon} : $-4-2P$ $=\mathbf{-4.92}$}};
+\fill (9.6,-4.3) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-4.3) {\textbf{Outcome 2} · N-YT sued, Post silent\\\textcolor{nyt}{\textbf{N-YT} : $15P-6$ $=\mathbf{0.9}$}\\\textcolor{wp}{\textbf{Post} : $\mathbf{0}$}\\\textcolor{gov}{\textbf{Nixon} : $-1-5P$ $=\mathbf{-3.3}$}};
+\fill (9.6,-6.449999999999999) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-6.449999999999999) {\textbf{Outcome 1} · N-YT publishes, no lawsuit\\\textcolor{nyt}{\textbf{N-YT} : $\mathbf{10}$}\\\textcolor{wp}{\textbf{Post} : $\mathbf{0}$}\\\textcolor{gov}{\textbf{Nixon} : $\mathbf{-5}$}};
+\fill (9.6,-8.6) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-8.6) {\textbf{Outcome 6} · Post alone, sued\\\textcolor{nyt}{\textbf{N-YT} : $\mathbf{0}$}\\\textcolor{wp}{\textbf{Post} : $15P-8$ $=\mathbf{-1.1}$}\\\textcolor{gov}{\textbf{Nixon} : $-1-3P$ $=\mathbf{-2.38}$}};
+\fill (9.6,-10.75) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-10.75) {\textbf{Outcome 7} · Post alone, no lawsuit\\\textcolor{nyt}{\textbf{N-YT} : $\mathbf{0}$}\\\textcolor{wp}{\textbf{Post} : $\mathbf{10}$}\\\textcolor{gov}{\textbf{Nixon} : $\mathbf{-3}$}};
+\fill (9.6,-12.899999999999999) circle (2pt);
+\node[anchor=west,draw=black!35,fill=white,rounded corners=3pt,text width=15.2cm,align=left,font=\footnotesize,inner sep=4pt] at (9.85,-12.899999999999999) {\textbf{Outcome 5} · nobody publishes\\\textcolor{nyt}{\textbf{N-YT} : $\mathbf{0}$}\\\textcolor{wp}{\textbf{Post} : $\mathbf{0}$}\\\textcolor{gov}{\textbf{Nixon} : $\mathbf{10}$}};
+\end{tikzpicture}
